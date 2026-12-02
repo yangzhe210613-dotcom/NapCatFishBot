@@ -37,17 +37,17 @@ copy config\persona.example.txt config\persona.txt
 2. **确认 NapCat** 已登录，正向 WS 已开（默认端口 `3001`；令牌与 `napcat.accessToken` 一致）。
 
 3. **主机 IP（一处改）**  
-   编辑 `config/agent.json` 顶层 `"host"`：本机 `127.0.0.1`、内网 `172.24.42.183`、公网 `39.96.75.192`。  
+   编辑 `config/agent.json` 顶层 `"host"`：本机 `127.0.0.1`、内网 、公网 。  
    `napcat.wsUrl` / `monitor.url` 写成 `ws://{host}:3001`、`http://{host}:8787/api/ingest`，会跟着变。  
-   也可临时覆盖：`.\run.ps1 -BotHost 172.24.42.183` 或环境变量 `FISHBOT_HOST`。
+   也可临时覆盖：`.\run.ps1 -BotHost 内外ip` 或环境变量 `FISHBOT_HOST`。
 
 4. **启动**
 
 ```powershell
 .\run.ps1
 # 或指定内网 / 公网
-.\run.ps1 -BotHost 172.24.42.183
-.\run.ps1 -BotHost 39.96.75.192
+.\run.ps1 -BotHost 内外ip
+.\run.ps1 -BotHost 公网ip
 ```
 
 私聊默认直接回。群里 **@机器人** 或叫名字（`大肥鱼` / `鲸鱼娘` / `鱼`）会立刻回并进入活跃期。
@@ -95,7 +95,7 @@ copy config\persona.example.txt config\persona.txt
 | 你说 | 效果 |
 |---|---|
 | `@某人 记住：…` / `记住李源：…` | 记到对方名下 |
-| `你记得李源什么` | 查看对方记忆（普通人会被拒绝） |
+| `你记得某某什么` | 查看对方记忆（普通人会被拒绝） |
 | `@某人 删除记忆1` / `忘掉李源：…` | 按编号或关键词删对方条目 |
 
 主人 QQ 写在 `agent.ownerIds`；主人记忆上限见 `memory.ownerMaxFacts`。
@@ -112,9 +112,9 @@ copy config\persona.example.txt config\persona.txt
 | 你说 | 效果 |
 |---|---|
 | `半小时后提醒我睡觉` | 到点 @ 并推送 |
-| `50分钟提醒许廷龙请吃饭` | 「后」可省略 |
+| `50分钟提醒某某请吃饭` | 「后」可省略 |
 | `下午两点提醒…` | 绝对钟点（过了则明天） |
-| `2分钟后提醒李源…` | 给别人设（名字或 @） |
+| `2分钟后提醒某某…` | 给别人设（名字或 @） |
 | `我的提醒` | 列表 |
 | `取消提醒` / `取消提醒<id>` / `取消全部提醒` | 取消 |
 
@@ -189,7 +189,7 @@ volumes:
 | `deepseek` | `apiKey` / `baseUrl` | DeepSeek Key（或 `DEEPSEEK_API_KEY`）、API 地址 |
 | `deepseek` | `model` / `temperature` / `maxTokens` / `timeoutSeconds` | 非 Loop 调用用的模型等；默认模型 `deepseek-flash` |
 | `agent` | `name` / `personaFile` | 显示名、人设文件路径 |
-| `agent` | `ownerIds` | 主人 QQ 列表，如 `[2773715877]`；记忆与 prompt 优先级最高 |
+| `agent` | `ownerIds` | 主人 QQ 列表，如 `[7777777777]`；记忆与 prompt 优先级最高 |
 | `agent` | `triggerMode` | `mention_or_name`（默认）/ `mention` / `all` / `private_only` |
 | `agent` | `names` | 群里叫到即触发；默认从 `name` 按 `／` 拆分 |
 | `agent` | `replyPrivate` | 是否回复私聊，默认 `true` |
