@@ -1,0 +1,21 @@
+# 本地密钥配置（用 example 复制后填写）
+config/agent.json
+config/persona.txt
+
+# 长期记忆 / 群语境 / 提醒 / 运行日志（含私人信息）
+data/memory/
+data/group-context/
+data/reminders/
+data/logs/
+
+# 编译产物
+out/
+*.class
+*.jar
+compile_errors.txt
+
+# IDE / OS
+.idea/workspace.xml
+.idea/shelf/
+.DS_Store
+Thumbs.db

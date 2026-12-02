@@ -1,0 +1,1 @@
+抓取指定 URL 页面正文（Markdown）。在 web_search 找到链接后，需要细节时再用。

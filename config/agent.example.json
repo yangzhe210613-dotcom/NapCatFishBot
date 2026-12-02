@@ -1,0 +1,117 @@
+{
+  "host": "127.0.0.1",
+  "napcat": {
+    "wsUrl": "ws://{host}:3001",
+    "accessToken": "在此填入你的 NapCat 访问令牌，或设置环境变量 NAPCAT_ACCESS_TOKEN"
+  },
+  "deepseek": {
+    "apiKey": "在此填入你的 DeepSeek API Key，或设置环境变量 DEEPSEEK_API_KEY",
+    "baseUrl": "https://api.deepseek.com",
+    "model": "deepseek-flash",
+    "temperature": 0.85,
+    "maxTokens": 1024,
+    "timeoutSeconds": 60
+  },
+  "agent": {
+    "name": "大肥鱼／鲸鱼娘",
+    "personaFile": "config/persona.txt",
+    "ownerIds": [2773715877],
+    "triggerMode": "mention_or_name",
+    "names": ["大肥鱼", "鲸鱼娘"],
+    "replyPrivate": true,
+    "groupContextLimit": 200,
+    "groupContextPromptLimit": 20,
+    "groupContextDir": "data/group-context",
+    "historyBackfill": true,
+    "interjectCooldownMs": 60000,
+    "activeInterjectCooldownMs": 0,
+    "activeWindowMs": 180000,
+    "shortActiveWindowMs": 30000,
+    "interjectProbability": 0.3,
+    "historyLimit": 100,
+    "cooldownMs": 1200,
+    "stripCqCodes": true,
+    "fallbackReply": "（脑子暂时短路了，稍后再叫我～）",
+    "userMessageTemplate": "[{scene}][{role}] {sender}说：{text}"
+  },
+  "memory": {
+    "enabled": true,
+    "dir": "data/memory",
+    "maxFacts": 80,
+    "ownerMaxFacts": 200,
+    "autoExtract": true,
+    "autoExtractOwnersOnly": false,
+    "autoConsolidate": false
+  },
+  "vision": {
+    "enabled": true,
+    "model": "deepseek-flash",
+    "maxImages": 3,
+    "downloadTimeoutSeconds": 20
+  },
+  "monitor": {
+    "enabled": false,
+    "url": "http://{host}:8787/api/ingest"
+  },
+  "reminder": {
+    "enabled": true,
+    "dir": "data/reminders",
+    "maxPerUser": 20,
+    "maxDelayMs": 604800000
+  },
+  "search": {
+    "enabled": true,
+    "model": "qwen3.7-flash",
+    "baseUrl": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+    "apiKey": "在此填入百炼 API Key，或设环境变量 DASHSCOPE_API_KEY",
+    "strategy": "turbo",
+    "timeoutSeconds": 120
+  },
+  "agentLoop": {
+    "enabled": true,
+    "model": "deepseek-flash",
+    "maxSteps": 5
+  },
+  "speech": {
+    "enabled": true,
+    "apiKey": "填「豆包语音」控制台 API Key（不要用方舟 ark- Key），或设 DOUBAO_API_KEY",
+    "asrResourceId": "volc.seedasr.auc",
+    "asrTimeoutSeconds": 90,
+    "ttsModel": "doubao-seed-tts-3.0",
+    "voiceId": "",
+    "ttsResourceId": "",
+    "ttsMaxChars": 1000,
+    "randomMaxChars": 0,
+    "randomProbability": 0.2,
+    "timeoutSeconds": 60,
+    "s2sEnabled": false,
+    "s2sAppId": "填控制台应用 App ID（S2S 握手必需）",
+    "s2sAccessKey": "填控制台 Access Token（与 App ID 成对）",
+    "s2sResourceId": "volc.speech.dialog",
+    "s2sModel": "1.2.1.1",
+    "s2sSpeaker": "zh_female_vv_jupiter_bigtts",
+    "s2sEnableMusic": true,
+    "s2sTimeoutSeconds": 90,
+    "s2sMaxAudioSeconds": 60,
+    "s2sDefaultMaxAudioSeconds": 15
+  },
+  "rvc": {
+    "enabled": false,
+    "mode": "local",
+    "remoteUrls": [
+      "http://家宽穿透或Tailscale地址:18765/rvc"
+    ],
+    "remoteToken": "自定一串密钥，Bot 与 Worker 相同；也可用环境变量 FISHBOT_RVC_TOKEN",
+    "workerPort": 18765,
+    "workDir": "C:/Applio-main",
+    "pythonPath": "C:/Applio-main/env/python.exe",
+    "pthPath": "C:/Program Files/Project/VS Code/ds_girl/my-project_200e_7600s.pth",
+    "indexPath": "C:/Program Files/Project/VS Code/ds_girl/my-project.index",
+    "f0Method": "rmvpe",
+    "indexRate": 0.5,
+    "pitch": 0,
+    "timeoutSeconds": 600,
+    "fallbackOnFail": true
+  }
+}
+

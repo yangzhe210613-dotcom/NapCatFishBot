@@ -1,0 +1,8 @@
+<component name="ArtifactManager">
+  <artifact type="jar" name="NapCatFishBot:jar">
+    <output-path>$PROJECT_DIR$/out/artifacts/NapCatFishBot_jar</output-path>
+    <root id="archive" name="NapCatFishBot.jar">
+      <element id="module-output" name="NapCatFishBot" />
+    </root>
+  </artifact>
+</component>
