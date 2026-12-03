@@ -108,6 +108,8 @@ public final class FishAgent {
     private final BiConsumer<String, String> logger;
     /** 群内近期图片（CQ url/file），供「上面的图/这题」跨消息识图；不落盘。 */
     private final Map<Long, Deque<RecentImage>> recentImages = new ConcurrentHashMap<>();
+    /** 「上面的图」可引用的时效；太短会导致隔一两分钟再问就变成“看不见”。 */
+    private static final long RECENT_IMAGE_TTL_MS = 10 * 60_000L;
 
     private record RecentImage(long ts, long userId, String ref) {
     }
@@ -479,6 +481,9 @@ public final class FishAgent {
                             refs.addAll(recallImages(msg.groupId(), msg.userId(), config.visionMaxImages));
                             if (!refs.isEmpty()) {
                                 log("info", "引用近期图片识图：" + refs.size() + " 张");
+                            } else {
+                                log("warn", "话里在指图，但近期缓存里没有可用图片（可能已超过 "
+                                        + (RECENT_IMAGE_TTL_MS / 1000) + " 秒）");
                             }
                         }
                         if (!refs.isEmpty()) {
@@ -1927,7 +1932,7 @@ public final class FishAgent {
         if (q == null || max <= 0) {
             return List.of();
         }
-        long cutoff = System.currentTimeMillis() - 60_000L;
+        long cutoff = System.currentTimeMillis() - RECENT_IMAGE_TTL_MS;
         List<String> out = new ArrayList<>();
         synchronized (q) {
             List<RecentImage> list = new ArrayList<>(q);
